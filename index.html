@@ -56,32 +56,27 @@
       margin-bottom: 0;
     }
 
-    /* Bottom-Right Threads Badge */
+    /* Bottom-Right Threads Badge (Always Visible Above Curtains) */
     .threads-badge {
       position: fixed;
       right: 18px;
       bottom: 16px;
-      z-index: 15;
+      z-index: 35;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 0.85rem;
       font-weight: 300;
       letter-spacing: 0.02em;
-      color: rgba(245, 245, 245, 0.55);
+      color: rgba(245, 245, 245, 0.72);
       text-decoration: none;
-      opacity: 0;
-      transition: opacity 0.9s ease 0.5s, color 0.25s ease;
-      pointer-events: none;
-    }
-
-    body.opened .threads-badge {
       opacity: 1;
       pointer-events: auto;
+      transition: color 0.25s ease;
     }
 
     .threads-badge:hover {
-      color: rgba(245, 245, 245, 0.9);
+      color: #f5f5f5;
     }
 
     .threads-icon {
