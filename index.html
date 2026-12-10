@@ -10,12 +10,12 @@
       margin: 0;
       padding: 0;
     }
+
+    html,
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 24px;
+      width: 100%;
+      overflow-x: hidden;
       background-color: #000000;
       color: #f5f5f5;
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
@@ -24,27 +24,234 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
     .message {
       max-width: 560px;
       width: 100%;
       font-size: 1.15rem;
       line-height: 1.8;
       text-align: justify;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.9s ease 0.35s, transform 0.9s ease 0.35s;
     }
+
+    body.opened .message {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .message p {
       margin-bottom: 22px;
     }
+
     .message p:last-child {
       margin-bottom: 0;
+    }
+
+    /* Curtain & Ribbon Overlay */
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.55s ease 0.95s, visibility 0.55s ease 0.95s;
+    }
+
+    body.opened .curtain-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 50vw;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.045) 0px,
+          rgba(255, 255, 255, 0.35) 14px,
+          rgba(0, 0, 0, 0.06) 28px,
+          rgba(255, 255, 255, 0.25) 42px
+        ),
+        linear-gradient(180deg, #ffffff 0%, #f3f1ed 100%);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.06);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .curtain-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .curtain-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    body.opened .curtain-left {
+      transform: translateX(-102%) scaleX(0.92);
+    }
+
+    body.opened .curtain-right {
+      transform: translateX(102%) scaleX(0.92);
+    }
+
+    /* Centered Ribbon */
+    .ribbon-wrap {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    body.opened .ribbon-wrap {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .ribbon-bow {
+      position: relative;
+      width: 116px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
+    }
+
+    .ribbon-loop {
+      position: absolute;
+      top: 6px;
+      width: 46px;
+      height: 36px;
+      border: 7px solid #d9b6b2;
+      border-radius: 50% 50% 20% 50%;
+      background: linear-gradient(135deg, #f7e6e4 0%, #e6c6c2 100%);
+    }
+
+    .ribbon-loop.left {
+      left: 10px;
+      transform: rotate(-18deg);
+    }
+
+    .ribbon-loop.right {
+      right: 10px;
+      transform: scaleX(-1) rotate(-18deg);
+    }
+
+    .ribbon-tail {
+      position: absolute;
+      bottom: 2px;
+      width: 14px;
+      height: 28px;
+      background: linear-gradient(180deg, #e5c3bf 0%, #cfa7a3 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    }
+
+    .ribbon-tail.left {
+      left: 38px;
+      transform: rotate(16deg);
+    }
+
+    .ribbon-tail.right {
+      right: 38px;
+      transform: rotate(-16deg);
+    }
+
+    .ribbon-knot {
+      position: relative;
+      z-index: 2;
+      width: 24px;
+      height: 22px;
+      margin-top: 6px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #f3dcd9 0%, #d4aea9 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .tap-hint {
+      font-size: 0.85rem;
+      color: #5c5c5c;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain,
+      .curtain-stage,
+      .ribbon-wrap,
+      .message {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="message">
-    <p>I wanna marry you and spend the rest of my life annoying you, loving you, laughing with you, and choosing you over and over again.</p>
+  <div class="curtain-stage" id="curtainStage" role="button" tabindex="0" aria-label="Open curtains to reveal message">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+
+    <div class="ribbon-wrap">
+      <div class="ribbon-bow" aria-hidden="true">
+        <span class="ribbon-loop left"></span>
+        <span class="ribbon-loop right"></span>
+        <span class="ribbon-tail left"></span>
+        <span class="ribbon-tail right"></span>
+        <span class="ribbon-knot"></span>
+      </div>
+      <span class="tap-hint">Tap to open</span>
+    </div>
+  </div>
+
+  <main class="message" id="message">
+    <p>I wanna marry you and spend the rest of my life annoying you, loving you, laughin with you, and choosing you over and over again.</p>
     <p>I want to wake up to your messy hair, your sleepy voice, your warm hugs.</p>
     <p>I want the arguments, the make-ups, the inside jokes, the shared toothbrush moments, the "what do you want to eat?" battles. I want it all with you.</p>
     <p>Because loving you feels like the only future that makes sense to me.</p>
   </main>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("curtainStage");
+      let opened = false;
+
+      function openCurtains() {
+        if (opened) return;
+        opened = true;
+        document.body.classList.add("opened");
+      }
+
+      stage.addEventListener("click", openCurtains);
+      stage.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openCurtains();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
