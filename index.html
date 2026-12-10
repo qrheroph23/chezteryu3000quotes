@@ -56,6 +56,40 @@
       margin-bottom: 0;
     }
 
+    /* Bottom-Right Threads Badge */
+    .threads-badge {
+      position: fixed;
+      right: 18px;
+      bottom: 16px;
+      z-index: 15;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      color: rgba(245, 245, 245, 0.55);
+      text-decoration: none;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.5s, color 0.25s ease;
+      pointer-events: none;
+    }
+
+    body.opened .threads-badge {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .threads-badge:hover {
+      color: rgba(245, 245, 245, 0.9);
+    }
+
+    .threads-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
     /* Curtain & Ribbon Overlay */
     .curtain-stage {
       position: fixed;
@@ -202,7 +236,8 @@
       .curtain,
       .curtain-stage,
       .ribbon-wrap,
-      .message {
+      .message,
+      .threads-badge {
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
       }
@@ -232,6 +267,21 @@
     <p>I want the arguments, the make-ups, the inside jokes, the shared toothbrush moments, the "what do you want to eat?" battles. I want it all with you.</p>
     <p>Because loving you feels like the only future that makes sense to me.</p>
   </main>
+
+  <a
+    class="threads-badge"
+    href="https://www.threads.net/@chezteryu3000"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="chezteryu3000 on Threads"
+  >
+    <svg class="threads-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M15.5 11.2c0-2-1.4-3.2-3.4-3.2-2.2 0-3.6 1.5-3.6 3.9 0 2.5 1.5 4.1 3.9 4.1 1.7 0 2.9-.7 3.4-1.8" />
+      <path d="M15.5 11.2c0 1.4-.7 2.3-1.8 2.3-.9 0-1.4-.6-1.4-1.5 0-.9.6-1.5 1.5-1.5.9 0 1.7.3 1.7.7z" />
+    </svg>
+    <span>chezteryu3000</span>
+  </a>
 
   <script>
     (function () {
